@@ -1,0 +1,75 @@
+  Your blog maps perfectly onto what we already built. Let me show you.
+    
+    
+    
+    YOUR 4 MEMORY TYPES → OUR SYSTEM
+    
+    1. EPISODIC — "What happened before"
+    
+    | Blog says                             | We have                             |
+    |---------------------------------------|-------------------------------------|
+    | Past interactions stored persistently | trade_history.json — 20 trades      |
+    | Retrievable later for decision-making | Agent 9 reads it every run          |
+    | Vector DB for semantic meaning        | We use exact matching (same regime) |
+    
+    This is exactly what Agent 9 does. It scans past trades, filters by the current HMM regime, computes win rate and bias. When the Chef runs: "We won 80% of BULL_TREND trades. History says BUY."
+    
+    What we could improve: instead of exact regime matching, use embeddings so Agent 9 finds "similar" market conditions even if the regime label differs.
+    
+    
+    
+    2. SEMANTIC — "What the agent knows about the world"
+    
+    | Blog says                             | We have                    |
+    |---------------------------------------|----------------------------|
+    | External info available to agent      | Google News RSS (Agent 2)  |
+    | RAG-like context for accuracy         | Reddit sentiment (Agent 5) |
+    | Internal knowledge only the agent has | Econ calendar (Agent 3)    |
+    
+    Agent 2 doesn't just fetch headlines — it scores them, filters stale ones, and writes a structured signal into upstream_context. That's semantic memory being compiled into working memory for the Chef.
+    
+    
+    
+    3. PROCEDURAL — "How the agent operates"
+    
+    | Blog says                  | We have                                  |
+    |----------------------------|------------------------------------------|
+    | System prompt structure    | shared_state.json schema                 |
+    | Available tools            | Saxo API, TV, RSS, Bar Collector         |
+    | Guardrails                 | Hyper-Risk Agent 10 blocks bad trades    |
+    | Stored in Git / registries | ARCHITECTURE.md + config/hyper_risk.yaml |
+    
+    The hook system is procedural memory made explicit. The eval loop defines the sequence. Skills define workflows. Cron jobs schedule them. All version-controlled.
+    
+    
+    
+    4. SHORT-TERM / WORKING MEMORY — "Compiled for this decision"
+    
+    
+    upstream_context + downstream_analysis + market_data + ensemble + risk
+                                │
+                                ▼
+                       shared_state.json
+                                │
+                                ▼
+                     Chef reads everything
+                     Produces: BUY +0.28 (56%)
+    
+    
+    Every model run compiles all four memory types into shared_state.json. The Chef reads that as its working prompt. No API calls — all memory is local by the time the Chef runs.
+    
+    
+    
+    THE MAP
+    
+    
+    EPISODIC   → trade_history.json → Agent 9 → bias +0.60
+    SEMANTIC   → News + Reddit + Econ → Agents 2,3,5 → upstream_context
+    PROCEDURAL → ARCHITECTURE.md + skills + cron + hyper_risk.yaml
+    WORKING    → shared_state.json → compiled every run → Chef decision
+    
+    
+    Your system already has all four. The blog described the theory. You built it.
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  💾 Self-improvement review: User profile updated
+
